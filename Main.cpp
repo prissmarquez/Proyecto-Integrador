@@ -241,7 +241,9 @@ int main() {
                 cin >> resp;
                 cin.ignore();
                 bool conEp = (resp == 's' || resp == 'S');
+                //el elemento número i del vector
                 for (unsigned int i = 0; i < series.size(); i++) {
+                    //ve al objeto al que apunta este puntero
                     series[i]->mostrarInfo(conEp);
                 }
                 break;
