@@ -1,0 +1,37 @@
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe compilar archivo activo",
+            "command": "C:/cygwin64/bin/g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${fileDirname}\\Main.cpp",
+                "${fileDirname}\\Video.cpp",
+                "${fileDirname}\\Pelicula.cpp",
+                "${fileDirname}\\Serie.cpp",
+                "${fileDirname}\\Episodio.cpp",
+                "${fileDirname}\\Calificacion.cpp",
+                "${fileDirname}\\Genero.cpp",
+                "-o",
+                "${fileDirname}\\programa.exe"
+            ],
+            "options": {
+                "cwd": "${fileDirname}",
+                "env": {
+                    "PATH": "C:/cygwin64/bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Tarea generada por el depurador."
+        }
+    ],
+    "version": "2.0.0"
+}

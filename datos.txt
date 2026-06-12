@@ -1,0 +1,19 @@
+# Formato: PELICULA,id,nombre,duracion,genero,director,calificacion
+# Formato: SERIE,id,nombre,temporadas
+# Formato: EPISODIO,serie_id,ep_id,titulo,duracion,genero,temporada,calificacion
+# Calificacion 0 = sin calificar
+
+PELICULA,P001,Inception,148min,Ciencia Ficcion,Christopher Nolan,5
+PELICULA,P002,The Dark Knight,152min,Accion,Christopher Nolan,5
+PELICULA,P003,Interstellar,169min,Ciencia Ficcion,Christopher Nolan,4
+PELICULA,P004,Joker,122min,Drama,Todd Phillips,3
+
+SERIE,S001,Breaking Bad,5
+EPISODIO,S001,E001,Pilot,58min,Drama,1,5
+EPISODIO,S001,E002,Cat's in the Bag,48min,Drama,1,4
+EPISODIO,S001,E003,And the Bag's in the River,48min,Drama,1,5
+
+SERIE,S002,Stranger Things,4
+EPISODIO,S002,E004,The Vanishing of Will Byers,49min,Terror,1,4
+EPISODIO,S002,E005,The Weirdo on Maple Street,55min,Terror,1,4
+EPISODIO,S002,E006,Holly Jolly,52min,Terror,1,5
