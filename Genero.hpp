@@ -2,14 +2,16 @@
 
 #include <string>
 
+using namespace std;
+
 class Genero {
 private:
-    std::string nombre; //atrbuto: nombre del genero
+    string nombre; //atrbuto: nombre del genero
 
 public:
-    Genero(); // constructor vacio 
-    Genero(std::string nombre); // constructor con parametro (nombre)
+    Genero(); // constructor vacio
+    Genero(string nombre); // constructor con parametro (nombre)
 
-    std::string getNombre() const; // retorna el nombre del genero
-    void setNombre(std::string nombre); //cambiar el nombre
+    string getNombre() const; // retorna el nombre del genero
+    void setNombre(string nombre); //cambiar el nombre
 };

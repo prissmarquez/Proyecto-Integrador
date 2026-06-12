@@ -4,24 +4,25 @@
 #include <vector> //// Necesita vector para guardar múltiples episodios
 #include "Episodio.hpp"
 
+using namespace std;
 
 class Serie {
 private:
-    std::string id;
-    std::string nombre;
+    string id;
+    string nombre;
     int temporadas;
-    std::vector<Episodio*> episodios;// AGREGACIÓN: Un vector de punteros a Episodio
+    vector<Episodio*> episodios;// AGREGACIÓN: Un vector de punteros a Episodio
                                     // Esto significa: "Una Serie CONTIENE MUCHOS Episodios
 
 public:
     Serie();
-    Serie(std::string id, std::string nombre, int temporadas);
+    Serie(string id, string nombre, int temporadas);
     ~Serie();
 
-    std::string getId() const;
-    std::string getNombre() const;
+    string getId() const;
+    string getNombre() const;
     int getTemporadas() const;
-    const std::vector<Episodio*>& getEpisodios() const;
+    const vector<Episodio*>& getEpisodios() const;
 
     void agregarEpisodio(Episodio* e);
 

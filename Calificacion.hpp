@@ -2,20 +2,22 @@
 
 #include <string>
 
+using namespace std;
+
 class Calificacion {
 private:
     int valor; // numero de calificacion (1 a 5)
-    std::string idVideo; // id del video al que se le asigna la calificacion
+    string idVideo; // id del video al que se le asigna la calificacion
 
 public:
     Calificacion();
-    Calificacion(int valor, std::string idVideo);
+    Calificacion(int valor, string idVideo);
 
     int getValor() const;
-    std::string getIdVideo() const;
+    string getIdVideo() const;
 
     void setValor(int valor);
-    void setIdVideo(std::string idVideo);
+    void setIdVideo(string idVideo);
 
     //sobrecarga de operadores para comparar calificaciones
     bool operator==(const Calificacion& otra) const;

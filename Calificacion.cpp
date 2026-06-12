@@ -1,16 +1,18 @@
 #include "Calificacion.hpp"
 
+using namespace std;
+
 Calificacion::Calificacion() : valor(0), idVideo("") {}
 
 //recibe un valor y un id de video, los asigna a los atributos
-Calificacion::Calificacion(int valor, std::string idVideo)
+Calificacion::Calificacion(int valor, string idVideo)
     : valor(valor), idVideo(idVideo) {}
 
 int Calificacion::getValor() const {
     return valor;
 }
 
-std::string Calificacion::getIdVideo() const {
+string Calificacion::getIdVideo() const {
     return idVideo;
 }
 
@@ -18,7 +20,7 @@ void Calificacion::setValor(int valor) {
     this->valor = valor;
 }
 
-void Calificacion::setIdVideo(std::string idVideo) {
+void Calificacion::setIdVideo(string idVideo) {
     this->idVideo = idVideo;
 }
 

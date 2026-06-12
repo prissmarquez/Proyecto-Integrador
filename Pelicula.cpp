@@ -1,15 +1,17 @@
 #include "Pelicula.hpp"
 #include <iostream>
 
+using namespace std;
+
 Pelicula::Pelicula() : Video(), director(""), calif() {}
 
-Pelicula::Pelicula(std::string id, std::string nombre, std::string duracion, Genero genero,
-                   std::string director, int valorCalif)
-    : Video(id, nombre, duracion, genero),      
+Pelicula::Pelicula(string id, string nombre, string duracion, Genero genero,
+                   string director, int valorCalif)
+    : Video(id, nombre, duracion, genero),
       director(director),
       calif(valorCalif, id) {}
 
-std::string Pelicula::getDirector() const {
+string Pelicula::getDirector() const {
     return director;
 }
 
@@ -22,12 +24,12 @@ void Pelicula::setCalif(int valor) {
 }
 
 void Pelicula::mostrarInfo() const {
-    std::cout << "----- PELICULA -----\n";
-    Video::mostrarInfo();                 
-    std::cout << "Director: " << director << "\n";
+    cout << "----- PELICULA -----\n";
+    Video::mostrarInfo();
+    cout << "Director: " << director << "\n";
     if (calif.getValor() == 0)
-        std::cout << "Calificacion: Sin calificar\n";
+        cout << "Calificacion: Sin calificar\n";
     else
-        std::cout << "Calificacion: " << calif.getValor() << "/5\n";
-    std::cout << "--------------------\n";
+        cout << "Calificacion: " << calif.getValor() << "/5\n";
+    cout << "--------------------\n";
 }

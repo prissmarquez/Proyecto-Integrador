@@ -2,9 +2,11 @@
 #include "Calificacion.hpp"
 #include <iostream>
 
+using namespace std;
+
 Serie::Serie() : id(""), nombre(""), temporadas(0) {}
 
-Serie::Serie(std::string id, std::string nombre, int temporadas)
+Serie::Serie(string id, string nombre, int temporadas)
     : id(id), nombre(nombre), temporadas(temporadas) {}
 
 Serie::~Serie() {
@@ -14,11 +16,11 @@ Serie::~Serie() {
     episodios.clear();
 }
 
-std::string Serie::getId() const {
+string Serie::getId() const {
     return id;
 }
 
-std::string Serie::getNombre() const {
+string Serie::getNombre() const {
     return nombre;
 }
 
@@ -26,7 +28,7 @@ int Serie::getTemporadas() const {
     return temporadas;
 }
 
-const std::vector<Episodio*>& Serie::getEpisodios() const {
+const vector<Episodio*>& Serie::getEpisodios() const {
     return episodios;
 }
 
@@ -35,17 +37,17 @@ void Serie::agregarEpisodio(Episodio* e) {
 }
 
 void Serie::mostrarInfo() const {
-    std::cout << "===== SERIE =====\n";
-    std::cout << "Nombre: " << nombre << "\n";
-    std::cout << "Temporadas: " << temporadas << "\n";
-    std::cout << "Episodios registrados: " << episodios.size() << "\n";
-    std::cout << "=================\n";
+    cout << "===== SERIE =====\n";
+    cout << "Nombre: " << nombre << "\n";
+    cout << "Temporadas: " << temporadas << "\n";
+    cout << "Episodios registrados: " << episodios.size() << "\n";
+    cout << "=================\n";
 }
 
 void Serie::mostrarEpisodios() const {
     mostrarInfo();
     if (episodios.empty()) {
-        std::cout << "(Esta serie no tiene episodios registrados)\n";
+        cout << "(Esta serie no tiene episodios registrados)\n";
         return;
     }
     for (unsigned int i = 0; i < episodios.size(); i++) {
@@ -57,7 +59,7 @@ void Serie::mostrarInfo(bool conEpisodios) const {
     mostrarInfo();
     if (conEpisodios) {
         if (episodios.empty()) {
-            std::cout << "(Esta serie no tiene episodios registrados)\n";
+            cout << "(Esta serie no tiene episodios registrados)\n";
         } else {
             for (unsigned int i = 0; i < episodios.size(); i++) {
                 episodios[i]->mostrarInfo();
@@ -67,8 +69,8 @@ void Serie::mostrarInfo(bool conEpisodios) const {
 }
 
 void Serie::mostrarEpisodiosPorCalif(int valor) const {
-    std::cout << "\nEpisodios de \"" << nombre
-              << "\" con calificacion " << valor << ":\n\n";
+    cout << "\nEpisodios de \"" << nombre
+         << "\" con calificacion " << valor << ":\n\n";
     Calificacion buscar(valor, "");
     bool encontrado = false;
     for (unsigned int i = 0; i < episodios.size(); i++) {
@@ -79,6 +81,6 @@ void Serie::mostrarEpisodiosPorCalif(int valor) const {
         }
     }
     if (!encontrado) {
-        std::cout << "No hay episodios con esa calificacion en esta serie.\n";
+        cout << "No hay episodios con esa calificacion en esta serie.\n";
     }
 }

@@ -9,47 +9,50 @@
 #include "Video.hpp"
 #include "Genero.hpp"
 
+using namespace std;
 
-std::vector<std::string> dividirLinea(const std::string& linea, char delim) {
-    std::vector<std::string> partes;
-    std::stringstream ss(linea);
-    std::string parte;
-    while (std::getline(ss, parte, delim)) {
+vector<string> dividirLinea(const string& linea, char delim) {
+    vector<string> partes;
+    stringstream ss(linea);
+    string parte;
+    while (getline(ss, parte, delim)) {
         partes.push_back(parte);
     }
     return partes;
 }
 
-void cargarArchivo(const std::string& nombreArchivo,
-                   std::vector<Pelicula*>& peliculas,
-                   std::vector<Serie*>& series,
-                   std::vector<Video*>& videos) {
+void cargarArchivo(const string& nombreArchivo,
+                   vector<Pelicula*>& peliculas,
+                   vector<Serie*>& series,
+                   vector<Video*>& videos) {
     for (unsigned int i = 0; i < peliculas.size(); i++) delete peliculas[i];
     peliculas.clear();
     for (unsigned int i = 0; i < series.size(); i++) delete series[i];
     series.clear();
     videos.clear();
 
-    std::ifstream archivo(nombreArchivo);
+    ifstream archivo(nombreArchivo);
     if (!archivo.is_open()) {
-        std::cout << "Error: no se pudo abrir \"" << nombreArchivo << "\".\n";
+        cout << "Error: no se pudo abrir \"" << nombreArchivo << "\".\n";
         return;
     }
 
-    std::string linea;
-    while (std::getline(archivo, linea)) {
+    string linea;
+    while (getline(archivo, linea)) {
         if (linea.empty() || linea[0] == '#') continue;
-        std::vector<std::string> p = dividirLinea(linea, ',');
+        vector<string> p = dividirLinea(linea, ',');
         if (p.empty()) continue;
 
         if (p[0] == "PELICULA" && p.size() >= 7) {
+            //crea un objeto dicamicamente en la memoria
+            //pel es un puntero.
             Pelicula* pel = new Pelicula(p[1], p[2], p[3],
-                                         Genero(p[4]), p[5], std::stoi(p[6]));
+                                         Genero(p[4]), p[5], stoi(p[6]));
             peliculas.push_back(pel);
             videos.push_back(pel);
 
         } else if (p[0] == "SERIE" && p.size() >= 4) {
-            Serie* s = new Serie(p[1], p[2], std::stoi(p[3]));
+            Serie* s = new Serie(p[1], p[2], stoi(p[3]));
             series.push_back(s);
 
         } else if (p[0] == "EPISODIO" && p.size() >= 8) {
@@ -62,36 +65,36 @@ void cargarArchivo(const std::string& nombreArchivo,
             }
             if (serieTarget) {
                 Episodio* ep = new Episodio(p[2], p[3], p[4],
-                                             Genero(p[5]), p[6], std::stoi(p[7]));
+                                             Genero(p[5]), p[6], stoi(p[7]));
                 serieTarget->agregarEpisodio(ep);
                 videos.push_back(ep);
             } else {
-                std::cout << "Aviso: serie \"" << p[1] << "\" no encontrada para episodio \"" << p[3] << "\".\n";
+                cout << "Aviso: serie \"" << p[1] << "\" no encontrada para episodio \"" << p[3] << "\".\n";
             }
         }
     }
     archivo.close();
 
-    std::cout << "Carga exitosa: " << peliculas.size() << " pelicula(s), "
-              << series.size() << " serie(s), "
-              << videos.size() << " video(s) en total.\n";
+    cout << "Carga exitosa: " << peliculas.size() << " pelicula(s), "
+         << series.size() << " serie(s), "
+         << videos.size() << " video(s) en total.\n";
 }
 
-void mostrarVideosPorCalifOGenero(const std::vector<Video*>& videos) {
+void mostrarVideosPorCalifOGenero(const vector<Video*>& videos) {
     int opcion;
-    std::cout << "  Filtrar por:\n";
-    std::cout << "    1) Calificacion\n";
-    std::cout << "    2) Genero\n";
-    std::cout << "  Opcion: ";
-    std::cin >> opcion;
-    std::cin.ignore();
+    cout << "  Filtrar por:\n";
+    cout << "    1) Calificacion\n";
+    cout << "    2) Genero\n";
+    cout << "  Opcion: ";
+    cin >> opcion;
+    cin.ignore();
 
     if (opcion == 1) {
         int calif;
-        std::cout << "  Calificacion a buscar (1-5): ";
-        std::cin >> calif;
-        std::cin.ignore();
-        std::cout << "\nVideos con calificacion " << calif << ":\n\n";
+        cout << "  Calificacion a buscar (1-5): ";
+        cin >> calif;
+        cin.ignore();
+        cout << "\nVideos con calificacion " << calif << ":\n\n";
         bool encontrado = false;
         for (unsigned int i = 0; i < videos.size(); i++) {
             if ((int)videos[i]->getCalif() == calif) {
@@ -99,13 +102,13 @@ void mostrarVideosPorCalifOGenero(const std::vector<Video*>& videos) {
                 encontrado = true;
             }
         }
-        if (!encontrado) std::cout << "No se encontraron videos con calificacion " << calif << ".\n";
+        if (!encontrado) cout << "No se encontraron videos con calificacion " << calif << ".\n";
 
     } else if (opcion == 2) {
-        std::string genero;
-        std::cout << "  Genero a buscar: ";
-        std::getline(std::cin, genero);
-        std::cout << "\nVideos del genero \"" << genero << "\":\n\n";
+        string genero;
+        cout << "  Genero a buscar: ";
+        getline(cin, genero);
+        cout << "\nVideos del genero \"" << genero << "\":\n\n";
         bool encontrado = false;
         for (unsigned int i = 0; i < videos.size(); i++) {
             if (videos[i]->getGenero().getNombre() == genero) {
@@ -113,22 +116,22 @@ void mostrarVideosPorCalifOGenero(const std::vector<Video*>& videos) {
                 encontrado = true;
             }
         }
-        if (!encontrado) std::cout << "No se encontraron videos del genero \"" << genero << "\".\n";
+        if (!encontrado) cout << "No se encontraron videos del genero \"" << genero << "\".\n";
     } else {
-        std::cout << "Opcion invalida.\n";
+        cout << "Opcion invalida.\n";
     }
 }
 
-void mostrarEpisodiosDeSerie(const std::vector<Serie*>& series) {
-    std::string nombreSerie;
-    std::cout << "  Nombre de la serie: ";
-    std::cin.ignore();
-    std::getline(std::cin, nombreSerie);
+void mostrarEpisodiosDeSerie(const vector<Serie*>& series) {
+    string nombreSerie;
+    cout << "  Nombre de la serie: ";
+    cin.ignore();
+    getline(cin, nombreSerie);
 
     int calif;
-    std::cout << "  Calificacion a buscar (1-5): ";
-    std::cin >> calif;
-    std::cin.ignore();
+    cout << "  Calificacion a buscar (1-5): ";
+    cin >> calif;
+    cin.ignore();
 
     Serie* serieTarget = nullptr;
     for (unsigned int i = 0; i < series.size(); i++) {
@@ -138,18 +141,18 @@ void mostrarEpisodiosDeSerie(const std::vector<Serie*>& series) {
         }
     }
     if (!serieTarget) {
-        std::cout << "Serie \"" << nombreSerie << "\" no encontrada.\n";
+        cout << "Serie \"" << nombreSerie << "\" no encontrada.\n";
         return;
     }
     serieTarget->mostrarEpisodiosPorCalif(calif);
 }
 
-void mostrarPeliculasPorCalif(const std::vector<Pelicula*>& peliculas) {
+void mostrarPeliculasPorCalif(const vector<Pelicula*>& peliculas) {
     int calif;
-    std::cout << "  Calificacion a buscar (1-5): ";
-    std::cin >> calif;
-    std::cin.ignore();
-    std::cout << "\nPeliculas con calificacion " << calif << ":\n\n";
+    cout << "  Calificacion a buscar (1-5): ";
+    cin >> calif;
+    cin.ignore();
+    cout << "\nPeliculas con calificacion " << calif << ":\n\n";
     bool encontrado = false;
     for (unsigned int i = 0; i < peliculas.size(); i++) {
         if ((int)peliculas[i]->getCalif() == calif) {
@@ -157,22 +160,22 @@ void mostrarPeliculasPorCalif(const std::vector<Pelicula*>& peliculas) {
             encontrado = true;
         }
     }
-    if (!encontrado) std::cout << "No se encontraron peliculas con calificacion " << calif << ".\n";
+    if (!encontrado) cout << "No se encontraron peliculas con calificacion " << calif << ".\n";
 }
 
-void calificarVideo(std::vector<Video*>& videos) {
-    std::string titulo;
-    std::cout << "  Titulo del video: ";
-    std::cin.ignore();
-    std::getline(std::cin, titulo);
+void calificarVideo(vector<Video*>& videos) {
+    string titulo;
+    cout << "  Titulo del video: ";
+    cin.ignore();
+    getline(cin, titulo);
 
     int valor;
-    std::cout << "  Calificacion (1-5): ";
-    std::cin >> valor;
-    std::cin.ignore();
+    cout << "  Calificacion (1-5): ";
+    cin >> valor;
+    cin.ignore();
 
     if (valor < 1 || valor > 5) {
-        std::cout << "Calificacion invalida. Debe estar entre 1 y 5.\n";
+        cout << "Calificacion invalida. Debe estar entre 1 y 5.\n";
         return;
     }
 
@@ -180,62 +183,63 @@ void calificarVideo(std::vector<Video*>& videos) {
     for (unsigned int i = 0; i < videos.size(); i++) {
         if (videos[i]->getNombre() == titulo) {
             videos[i]->setCalif(valor);
-            std::cout << "\"" << titulo << "\" calificado con " << valor << "/5.\n";
+            cout << "\"" << titulo << "\" calificado con " << valor << "/5.\n";
             encontrado = true;
             break;
         }
     }
-    if (!encontrado) std::cout << "Video \"" << titulo << "\" no encontrado.\n";
+    if (!encontrado) cout << "Video \"" << titulo << "\" no encontrado.\n";
 }
 
 int main() {
-    std::vector<Pelicula*> peliculas;
-    std::vector<Serie*> series;
-    std::vector<Video*> videos;
+    vector<Pelicula*> peliculas;
+    vector<Serie*> series;
+    vector<Video*> videos; //no guardan objetos, si no punteros a objetos, para poder usar polimorfismo
+    //y guardar tanto peliculas como episodios
 
     int opcion;
     do {
-        std::cout << "\n Menu: \n";
-        std::cout << "1. Cargar archivo de datos\n";
-        std::cout << "2. Mostrar videos por calificacion o genero\n";
-        std::cout << "3. Mostrar episodios de una serie por calificacion\n";
-        std::cout << "4. Mostrar peliculas por calificacion\n";
-        std::cout << "5. Calificar un video\n";
-        std::cout << "6. Mostrar series\n";
-        std::cout << "0. Salir\n";
-        std::cout << "Opcion: ";
-        std::cin >> opcion;
+        cout << "\n Menu: \n";
+        cout << "1. Cargar archivo de datos\n";
+        cout << "2. Mostrar videos por calificacion o genero\n";
+        cout << "3. Mostrar episodios de una serie por calificacion\n";
+        cout << "4. Mostrar peliculas por calificacion\n";
+        cout << "5. Calificar un video\n";
+        cout << "6. Mostrar series\n";
+        cout << "0. Salir\n";
+        cout << "Opcion: ";
+        cin >> opcion;
 
         switch (opcion) {
             case 1: {
-                std::string nombreArchivo;
-                std::cout << "  Nombre del archivo: ";
-                std::cin >> nombreArchivo;
+                string nombreArchivo;
+                cout << "  Nombre del archivo: ";
+                cin >> nombreArchivo;
                 cargarArchivo(nombreArchivo, peliculas, series, videos);
                 break;
             }
             case 2:
-                if (videos.empty()) { std::cout << "Primero cargue un archivo de datos.\n"; break; }
+                if (videos.empty()) { cout << "Primero cargue un archivo de datos.\n"; break; }
                 mostrarVideosPorCalifOGenero(videos);
                 break;
             case 3:
-                if (series.empty()) { std::cout << "Primero cargue un archivo de datos.\n"; break; }
+                if (series.empty()) { cout << "Primero cargue un archivo de datos.\n"; break; }
                 mostrarEpisodiosDeSerie(series);
                 break;
             case 4:
-                if (peliculas.empty()) { std::cout << "Primero cargue un archivo de datos.\n"; break; }
+                if (peliculas.empty()) { cout << "Primero cargue un archivo de datos.\n"; break; }
                 mostrarPeliculasPorCalif(peliculas);
                 break;
             case 5:
-                if (videos.empty()) { std::cout << "Primero cargue un archivo de datos.\n"; break; }
+                if (videos.empty()) { cout << "Primero cargue un archivo de datos.\n"; break; }
                 calificarVideo(videos);
                 break;
             case 6: {
-                if (series.empty()) { std::cout << "Primero cargue un archivo de datos.\n"; break; }
+                if (series.empty()) { cout << "Primero cargue un archivo de datos.\n"; break; }
                 char resp;
-                std::cout << "  Mostrar episodios de cada serie? (s/n): ";
-                std::cin >> resp;
-                std::cin.ignore();
+                cout << "  Mostrar episodios de cada serie? (s/n): ";
+                cin >> resp;
+                cin.ignore();
                 bool conEp = (resp == 's' || resp == 'S');
                 for (unsigned int i = 0; i < series.size(); i++) {
                     series[i]->mostrarInfo(conEp);
@@ -243,11 +247,11 @@ int main() {
                 break;
             }
             case 0:
-                std::cout << "Hasta luego.\n";
+                cout << "Hasta luego.\n";
                 break;
             default:
-                std::cout << "Opcion invalida. Intente de nuevo.\n";
-                std::cin.clear();
+                cout << "Opcion invalida. Intente de nuevo.\n";
+                cin.clear();
         }
     } while (opcion != 0);
 
