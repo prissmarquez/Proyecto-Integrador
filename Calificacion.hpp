@@ -4,8 +4,8 @@
 
 class Calificacion {
 private:
-    int valor;
-    std::string idVideo;
+    int valor; // numero de calificacion (1 a 5)
+    std::string idVideo; // id del video al que se le asigna la calificacion
 
 public:
     Calificacion();
@@ -17,6 +17,7 @@ public:
     void setValor(int valor);
     void setIdVideo(std::string idVideo);
 
+    //sobrecarga de operadores para comparar calificaciones
     bool operator==(const Calificacion& otra) const;
     bool operator<(const Calificacion& otra) const;
 };

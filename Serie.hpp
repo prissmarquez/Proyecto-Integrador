@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string>
-#include <vector>
+#include <vector> //// Necesita vector para guardar múltiples episodios
 #include "Episodio.hpp"
 
 
@@ -10,7 +10,8 @@ private:
     std::string id;
     std::string nombre;
     int temporadas;
-    std::vector<Episodio*> episodios;
+    std::vector<Episodio*> episodios;// AGREGACIÓN: Un vector de punteros a Episodio
+                                    // Esto significa: "Una Serie CONTIENE MUCHOS Episodios
 
 public:
     Serie();

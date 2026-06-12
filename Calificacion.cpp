@@ -2,6 +2,7 @@
 
 Calificacion::Calificacion() : valor(0), idVideo("") {}
 
+//recibe un valor y un id de video, los asigna a los atributos
 Calificacion::Calificacion(int valor, std::string idVideo)
     : valor(valor), idVideo(idVideo) {}
 

@@ -1,10 +1,10 @@
 #pragma once
 
 #include <string>
-#include "Genero.hpp"
+#include "Genero.hpp" //la clase video necesita el genero 
 
 class Video {
-protected:
+protected: //las clases hijas pueden acceder, pero no el público
     std::string id;
     std::string nombre;
     std::string duracion;
@@ -13,7 +13,8 @@ protected:
 public:
     Video();
     Video(std::string id, std::string nombre, std::string duracion, Genero genero);
-    virtual ~Video();  // destructor virtual: necesario al borrar via Video*
+    virtual ~Video();  // destructor virtual: necesario al borrar via Video* 
+    //MPORTANTE para clases base polimórficas
 
     std::string getId() const;
     std::string getNombre() const;

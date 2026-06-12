@@ -34,3 +34,6 @@ void Video::mostrarInfo() const {
     std::cout << "Duracion: " << duracion << "\n";
     std::cout << "Genero: " << genero.getNombre() << "\n";
 }
+
+//Clase base que define la estructura común de Película y Episodio.
+//Es abstracta (tiene métodos virtuales puros) 
